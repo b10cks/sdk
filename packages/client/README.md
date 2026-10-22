@@ -447,7 +447,7 @@ Event protocol:
 | `CONTENT_UPDATE` | editor → preview | `{ content }`                      | Replace the whole content tree                         |
 | `CONTENT_PATCH`  | editor → preview | `{ path, value }`                  | Replace a single value at `path`                       |
 | `FIELD_CONFIG`   | editor → preview | `{ itemId, path, richtext }`       | Allow in-place editing of a rich text field            |
-| `HIDDEN_BLOCKS`  | editor → preview | `{ ids }`                          | Ids of all hidden blocks, to dim them                  |
+| `HIDDEN_BLOCKS`  | editor → preview | `{ ids }`                          | Ids of all hidden blocks, to dim the ones delivered    |
 
 `path` is a `FieldPath` (`(string | number)[]`) that addresses any value at any depth, including array indices — e.g. `['body', 2, 'headline']`. The preview ignores paths longer than 64 segments, a `__proto__` key, and indices past the end of an array (appending at the end works), so a message can't change an object's prototype or create a huge sparse array.
 
@@ -488,7 +488,7 @@ Two kinds of elements let the click through after selecting:
 attachEditable(el, { id: block.id, label: block.block, interactive: true })
 ```
 
-Selection and hover are drawn in an overlay layer, in a shadow root above the page, so your styles and layout stay untouched. Only the innermost editable is highlighted, with a label: the block type for blocks (`hero_section` reads as `Hero section`), the field name for `select`-mode fields. Pass `label` to override it. The highlighted elements also get the `b10cks-selected` and `b10cks-hover` classes if you want to add your own styling. Blocks the editor hides get `b10cks-hidden` and are shown at reduced opacity; they stay in the preview and selectable.
+Selection and hover are drawn in an overlay layer, in a shadow root above the page, so your styles and layout stay untouched. Only the innermost editable is highlighted, with a label: the block type for blocks (`hero_section` reads as `Hero section`), the field name for `select`-mode fields. Pass `label` to override it. The highlighted elements also get the `b10cks-selected` and `b10cks-hover` classes if you want to add your own styling. Blocks the editor hides get `b10cks-hidden` and are shown at reduced opacity; they stay in the preview and selectable. That holds for spaces that deliver hidden blocks. With the space setting **Filter hidden blocks from Data API** on, the editor leaves hidden blocks out of the content it sends, so a hidden block disappears from the preview, as it does on the site.
 
 To use the page itself, hold Alt (Option on macOS) while clicking: the click then reaches the page and selects nothing, so editors can open tabs, accordions, or carousels. Some macOS browsers download a link on Option-click.
 
