@@ -319,6 +319,15 @@ export class SpacesResource {
     )
   }
 
+  /** A short-lived Stripe Customer Portal link for payment method, invoices and cancellation. */
+  async openBillingPortal(spaceId: string, options?: RequestOptions): Promise<{ url: string }> {
+    return this.client.post<{ url: string }>(
+      apiPath`/mgmt/v1/spaces/${spaceId}/subscriptions/portal`,
+      undefined,
+      options?.headers
+    )
+  }
+
   // ─── AI Settings ───────────────────────────────────────────────────────────
 
   async getAiSettings(

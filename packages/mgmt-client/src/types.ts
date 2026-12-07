@@ -529,11 +529,11 @@ export interface Subscription {
   status: string
   is_active: boolean
   is_free: boolean
-  variant_id: string | null
-  product_id: string | null
   quantity: number
+  billing_interval: 'month' | 'year'
   quotas: Record<string, unknown>
-  billing_portal_url: string | null
+  /** Whether the space has a Stripe customer, so `openBillingPortal` can return a link. */
+  has_billing_account: boolean
   renews_at: string | null
   ends_at: string | null
   trial_ends_at: string | null
@@ -1913,16 +1913,15 @@ export interface UsageTimeseries {
 
 export interface Invoice {
   id: string
+  number: string | null
+  /** In the currency's smallest unit. */
   total: number
   total_formatted: string
   currency: string
-  status: string
-  status_formatted: string
-  refunded: boolean
-  card_brand: string | null
-  card_last_four: string | null
-  billing_reason: string
-  invoice_url: string
+  /** Stripe invoice status: `draft`, `open`, `paid`, `uncollectible` or `void`. */
+  status: string | null
+  billing_reason: string | null
+  invoice_url: string | null
   created_at: string
 }
 
