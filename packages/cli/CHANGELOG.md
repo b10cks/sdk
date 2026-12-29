@@ -1,5 +1,12 @@
 # @b10cks/cli
 
+## 2.2.1
+
+### Patch Changes
+
+- Updated dependencies [[`08faee5`](https://github.com/b10cks/sdk/commit/08faee5805b017d7919f7423ef3c34946c9b887d)]:
+  - @b10cks/mgmt-client@2.2.0
+
 ## 2.2.0
 
 ### Minor Changes

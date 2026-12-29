@@ -1,5 +1,11 @@
 # @b10cks/client
 
+## 2.3.1
+
+### Patch Changes
+
+- [#52](https://github.com/b10cks/sdk/pull/52) [`5a03e20`](https://github.com/b10cks/sdk/commit/5a03e2078a98d56b5301c13e6fa76134f4ebaac8) Thanks [@badmike](https://github.com/badmike)! - `getRedirects` asks for 1000 redirects per page, the most the API returns, when it loads every page. A list of 1,300 redirects takes 2 requests instead of 26. An explicit `per_page` still wins, and `allPages: false` keeps the API's own page size.
+
 ## 2.3.0
 
 ### Minor Changes
