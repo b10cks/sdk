@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0
+
+### Minor Changes
+
+- [#50](https://github.com/b10cks/sdk/pull/50) [`08faee5`](https://github.com/b10cks/sdk/commit/08faee5805b017d7919f7423ef3c34946c9b887d) Thanks [@badmike](https://github.com/badmike)! - Match the Stripe billing API: `Subscription` drops `variant_id`, `product_id` and `billing_portal_url` and gains `billing_interval` and `has_billing_account`; `Invoice` follows Stripe invoices (`number`, nullable `status`, no card or refund fields). New `spaces.openBillingPortal()` returns a short-lived Customer Portal link.
+
 ## 2.1.1
 
 ### Patch Changes
