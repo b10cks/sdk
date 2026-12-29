@@ -190,7 +190,7 @@ const params = serializeFilter({
 | `syncRevision(fallbackRv)`                | Sync local RV from the space                                   |
 | `clearCache()`                            | Clear redirect and config caches                               |
 
-Pass `{ allPages: true }` as the second argument to any collection method to fetch every page automatically. `getRedirects` does so by default, because a redirect map that stops after the first page is incomplete.
+Pass `{ allPages: true }` as the second argument to any collection method to fetch every page automatically. `getRedirects` does so by default, because a redirect map that stops after the first page is incomplete. It asks for 1000 redirects per page, the most the API returns, unless you set `per_page`. With `allPages: false` the API's own page size applies.
 
 Every collection method normalizes the response envelope, so a bare array, a
 `{ data }` wrapper and a `{ data: { data } }` wrapper all resolve to a plain
