@@ -183,6 +183,9 @@ function buildParamsWithFilter(
 /** Maximum number of distinct config entries kept in memory (LRU-evicted). */
 const CONFIG_CACHE_MAX = 128
 
+/** The most redirects the API returns per page. Servers with a lower limit clamp it. */
+const REDIRECTS_MAX_PER_PAGE = 1000
+
 export class B10cksDataApi {
   private readonly redirectsCache = new Map<string, RedirectMap>()
   private readonly configCache = new Map<string, unknown>()
@@ -448,6 +451,9 @@ export class B10cksDataApi {
 
     const { filter, ...rest } = params
     const flatParams = buildParamsWithFilter(rest, filter, undefined)
+    // Only when every page is loaded, where the page size changes nothing but the
+    // number of requests. A single page keeps the size its caller gets today.
+    if (allPages) flatParams.per_page ??= REDIRECTS_MAX_PER_PAGE
     const redirects = await this.getCollection<IBRedirect>('redirects', flatParams, {
       allPages,
       signal,

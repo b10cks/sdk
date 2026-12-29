@@ -151,6 +151,22 @@ describe('B10cksDataApi', () => {
     expect(client.getAll).toHaveBeenCalledTimes(2)
   })
 
+  it('loads redirects in the largest pages unless per_page is set', async () => {
+    const client: DataApiClient = {
+      get: vi.fn(),
+      getAll: vi.fn().mockResolvedValue([]),
+      setRv: vi.fn(),
+    }
+
+    const dataApi = new B10cksDataApi(client)
+
+    await dataApi.getRedirects()
+    await dataApi.getRedirects({ per_page: 100 })
+
+    expect(client.getAll).toHaveBeenNthCalledWith(1, 'redirects', { per_page: 1000 }, {})
+    expect(client.getAll).toHaveBeenNthCalledWith(2, 'redirects', { per_page: 100 }, {})
+  })
+
   it('can fetch only the first page for collection requests', async () => {
     const client: DataApiClient = {
       get: vi.fn().mockResolvedValue({
